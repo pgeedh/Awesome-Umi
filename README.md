@@ -76,6 +76,8 @@ Hand-worn UMI variant for collecting bimanual manipulation data without a robot 
 - [sri299792458/robotiq-2f85-umi-gripper](https://github.com/sri299792458/robotiq-2f85-umi-gripper): 3D-printable UMI-style soft gripper for the Robotiq 2F-85.
 - [jkw0701/umi-galaxy-s21](https://github.com/jkw0701/umi-galaxy-s21): UMI gripper built around a Samsung Galaxy S21.
 - [woolimi/pinkrab](https://github.com/woolimi/pinkrab): Wall-mounted bimanual robot plus "Hermit", a handheld UMI gripper that teaches it.
+- [CodCodingCode/so101-umi](https://github.com/CodCodingCode/so101-umi) ⭐ 13: Handheld copy of the SO-101 gripper with calibration, pose and jaw estimation, and trajectory optimization.
+- [AfterQuery-Research/umi-live](https://github.com/AfterQuery-Research/umi-live): UMI-Live. Open-source bimanual UMI hardware and processing pipeline.
 
 ## Data collection variants
 
@@ -98,6 +100,7 @@ Converters and capture pipelines that connect UMI data to [Hugging Face LeRobot]
 - [treading-the-void/umi-companion-capture](https://github.com/treading-the-void/umi-companion-capture): Bimanual capture with a global camera, AprilTag, Quest and SLAM.
 - [MaFeifei5/umi-diffusion-policy](https://github.com/MaFeifei5/umi-diffusion-policy): Diffusion policy trained on UMI data and deployed on an AgileX arm.
 - [umeow0716/hommi_diffusion_policy](https://github.com/umeow0716/hommi_diffusion_policy): Standalone diffusion policy implementations adapted from HoMMI and UMI.
+- [walterjansma/umi-101](https://github.com/walterjansma/umi-101) ⭐ 14: UMI-style data collection for the SO-101 using only its USB wrist camera, from recording to a LeRobot dataset.
 
 ## Tactile and multimodal
 
@@ -130,6 +133,12 @@ Converters and capture pipelines that connect UMI data to [Hugging Face LeRobot]
 - [HiFi-UMI-2K](https://huggingface.co/datasets/simple-world-lab/HiFi-UMI-2K) - Real / robot-free manipulation — Simple AI (Simple World Lab) — 482K+ episodes, 2000 hours.
 - [CLAMP Dataset](https://doi.org/10.7910/DVN/HNS2Z4) - Real / haptic — Cornell University (EmPRISE Lab) — 12.3M samples, 5357 objects, 25.1k touches.
 - [Nexdata-AI/50000-Hours-UMI-Embodied-Manipulation-Dataset](https://github.com/Nexdata-AI/50000-Hours-UMI-Embodied-Manipulation-Dataset): 50,000-hour UMI manipulation dataset.
+- [YUBI A-0 16k](https://huggingface.co/datasets/airoa-org/yubi-a0-16k-05-1k5) - Real / manipulation — AIRoA — handheld YUBI demonstrations, gated. The [AIRoA-0 paper](https://arxiv.org/abs/2611.03815) trains on 16,151 hours with no robot data.
+- [Neocambrian-UMI-1000](https://huggingface.co/datasets/neocambrian-ai/Neocambrian-UMI-1000) - Real / bimanual manipulation — Neocambrian AI — 1,002 hours, LeRobot v3.0.
+- [Beyond Frontier UMI Indoor](https://huggingface.co/datasets/BeyondFrontier/umi-indoor) - Real / bimanual household — Beyond Frontier — 11.5 hours, 90 sessions, 8 cameras with depth.
+- [UFACTORY UMI](https://huggingface.co/datasets/UFACTORY/ufactory_umi_dataset) - Real / manipulation — UFACTORY — handheld UMI data for xArm robots.
+- [Orbbec UMI F-3](https://huggingface.co/datasets/Orbbec/UMI-Finger-V1) - Real / visuo-tactile — Orbbec — vision, contact state and force feedback.
+- [HiFi-UMI-2K in Lance](https://huggingface.co/datasets/lance-format/hifi-umi-2k-lance) - Real / robot-free manipulation — HiFi-UMI-2K converted to the Lance format, 482,060 episodes.
 
 ## Device catalog
 
@@ -173,6 +182,11 @@ Each line gives the organization, first public year and license. Ordered oldest 
 - [UMI-FT](https://umi-ft.github.io/) ⭐ 113 - Adds per-finger 6-axis force/torque sensing to a handheld UMI-style parallel-jaw gripper by mounting a coin-sized capacitive CoinFT sensor on each finger, with an iPhone supplying RGB, ultrawide RGB, depth and ARKit pose — Stanford University, 2026, MIT ([paper](https://arxiv.org/abs/2601.09988), [code](https://github.com/real-stanford/UMI-FT)).
 - [XRZero-G0](https://x2robot.com/x2go) - Wearable VR rig (PICO 4 + heterogeneous H/G grippers + backpack compute) with closed-loop Collection–Inspection–Training–Evaluation pipeline — X Square Robot, 2026, proprietary ([paper](https://arxiv.org/abs/2604.13001)).
 - [YUBI](https://yubi.airoa.io/) - Open-source bidigital (two-finger) dexterous stack: glove + DYNAMIXEL gripper + stationary/portable collection rigs — Toyota Motor Corporation (Frontier Research Center) et al., 2026, partially open source ([code](https://github.com/Toyota/yubi-hw)).
+- [UMI-Live](https://umi-live.github.io/) - Open-source bimanual grippers with camera, LiDAR-inertial sensing, compute and power on board, so nothing needs calibrating at the collection site — Yale University et al., 2026 ([paper](https://arxiv.org/abs/2610.39385), [code](https://github.com/AfterQuery-Research/umi-live)).
+- [OpenJaws](https://open-jaws.github.io/) - Open hardware and software UMI that uses stereo localization to avoid the scale error and drift of single-camera tracking — NVIDIA, 2026 ([paper](https://arxiv.org/abs/2610.36598), [code](https://github.com/adithyamurali/OpenJaws)).
+- [RUMI](https://arxiv.org/abs/2611.15802) - Handheld interface matched to the Robotiq 2F-85, with swappable fingertip sensors, headset tracking and haptic feedback — Siemens et al., 2026 ([paper](https://arxiv.org/abs/2611.15802)).
+- [FOMI](https://arxiv.org/abs/2610.19839) - Scissor-shaped gripper that passes contact forces to the hand through its linkage, without force sensors — Yishu Shen et al., 2026 ([paper](https://arxiv.org/abs/2610.19839)).
+- [Pixel-UMI](https://pixel-robot.com/pixel-umi) - Turns head and gripper recordings into whole-body robot motion that respects the surrounding scene — Carnegie Mellon University, 2026 ([paper](https://arxiv.org/abs/2611.03647)).
 
 ### Wearable hands and gloves
 
@@ -183,7 +197,7 @@ Each line gives the organization, first public year and license. Ordered oldest 
 - [DM-DataDex](https://www.dmrobot.com/en/products/) - Five-finger glove-type dexterous data collection device with vision-based tactile sensors (110,000 sensing units, 120Hz); used alongside DM-DataClaw to build the Daimon-Infinity omni-modal dataset — Daimon Robotics, 2025, proprietary.
 - [FreeTacMan](https://opendrivelab.com/FreeTacMan) - Robot-free Visuo-Tactile Data Collection System for Contact-rich Manipulation — OpenDriveLab et al., 2025, Apache-2.0 ([paper](https://arxiv.org/abs/2506.01941)).
 - [Skill Capture Glove](https://www.sunday.ai/technology) - UMI-inspired wearable co-designed with Memo robot 3-finger gripper (shared geometry and sensor layout) — Sunday Robotics, 2025, proprietary.
-- [Aero UMI](https://chestnut.bot/master-plan.html) - Wearable exoskeleton URDF-matched and tactile-matched to Chestnut's Aero Hand, with GAIN3D inpainting so factory demos are collected without the robot present — Chestnut Robotics, 2026, proprietary.
+- [Aero UMI](https://chestnut.bot/) - Wearable exoskeleton URDF-matched and tactile-matched to Chestnut's Aero Hand, with GAIN3D inpainting so factory demos are collected without the robot present — Chestnut Robotics, 2026, proprietary.
 - [ART-Glove](https://linchangyi1.github.io/ART-Glove/) - 16 rigid functional surfaces with 22 anatomically aligned joints make hand-side contact geometry explicit — Carnegie Mellon University, 2026, open hardware ([paper](https://arxiv.org/abs/2606.16370)).
 - [DAS Dex](https://www.genrobot.ai/products/dex) - 23-DoF wearable dexterous hand collector; sub-millimeter fingertip trajectories; 3D tactile at 0.05 N / 1 mm; 200 Hz output — GenRobot AI, 2026, proprietary.
 - [DEX-Mouse](https://arxiv.org/abs/2604.15013) - Calibration-free 6-DoF handheld interface with kinesthetic force feedback (<USD 150 BOM); forearm-mounted robot-hand configuration for robot-aligned data without morphological retargeting — Sogang University, 2026, open hardware.
@@ -198,6 +212,7 @@ Each line gives the organization, first public year and license. Ordered oldest 
 - [S1](https://www.origami-robotics.com/s1) - Soft glove that records 20 encoder joint angles and fingertip and palm pressure, and uses each angle as the position target for the matching robot-hand joint — Origami Robotics, 2026, proprietary.
 - [SEED-UMI](https://tengbo-yu.github.io/SEED-UMI/) - Exoskeleton worn by both the person and a 20-DoF robot hand, so encoders and a wrist camera measure the same mechanism during collection and execution — Peking University et al., 2026 ([paper](https://arxiv.org/abs/2609.11753)).
 - [TwinDEX](https://x2robot.com/en/pages/twindex) - Wearable three-finger, 9-DoF exoskeleton (7 active, 2 passive) paired with a matched robot hand for contact-rich collection without a robot in the loop — X Square Robot, 2026, proprietary.
+- [CIMI](https://nus-lins-lab.github.io/CIMIWeb/) - Contact Imitation Interface: records fingertip camera views and shared contact geometry, then retargets the contact to a robot hand — NUS LinS Lab, 2026 ([paper](https://arxiv.org/abs/2610.41028), [code](https://github.com/ariszxxu/CIMI)).
 
 ### Wearable arms and exoskeletons
 
