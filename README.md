@@ -21,6 +21,19 @@ A person does a task holding the robot's gripper in their own hand. Cameras on t
 
 Start with Stanford's original [project page](https://umi-gripper.github.io/) and [code](https://github.com/real-stanford/universal_manipulation_interface).
 
+## On the site
+
+- [**Explainer video**](https://awesome-umi.vercel.app/#learn): what UMI is and how it is used to pre-train robots, in 40 seconds.
+- [**From hand to training data**](https://awesome-umi.vercel.app/#how): one simulated demonstration followed to a robot, then what each kind of device records.
+- [**Browse everything**](https://awesome-umi.vercel.app/#browse): search devices, datasets and code.
+
+| Kind of device | It records | The model trains on |
+| --- | --- | --- |
+| Handheld gripper | Wrist-camera video, motion sensor, jaw opening | Camera image, gripper position, rotation and opening |
+| Glove or hand exoskeleton | Finger joint angles, wrist position, hand camera | Camera image, wrist pose and finger joint angles |
+| Arm exoskeleton | Joint angles along the arm, cameras | Camera image, arm joint angles and gripper opening |
+| Touch and force | Gripper data plus fingertip touch or force | Gripper data, plus touch images or forces |
+
 <p align="center">
   <a href="https://awesome-umi.vercel.app/#browse"><img src="site/screenshot-browse.png" width="100%" alt="The device browser on the site"></a>
 </p>
@@ -28,6 +41,8 @@ Start with Stanford's original [project page](https://umi-gripper.github.io/) an
 ## Contents
 
 **Code:** [Core](#core) · [Original team](#extensions-from-the-original-team) · [HandUMI](#handumi) · [Grabette](#grabette) · [Hardware](#hardware-and-grippers) · [Variants](#data-collection-variants) · [LeRobot and pipelines](#lerobot-and-data-pipelines) · [Tactile](#tactile-and-multimodal) · [Applications](#domain-specific-applications) · [Tools](#tools-and-visualization)
+
+**Site:** [What is on it](#on-the-site) · [Run it locally](#run-the-site-locally)
 
 **More:** [Datasets](#datasets) · [Devices](#device-catalog) · [Talks](#talks-and-articles) · [Standards](#standards-and-policy) · [Contributing](#contributing)
 
@@ -246,3 +261,11 @@ python3 -m http.server -d site 8000
 ```
 
 Every push to `dev` deploys to [awesome-umi.vercel.app](https://awesome-umi.vercel.app/).
+
+## Follow
+
+Maintained by Pruthvi Geedh: [LinkedIn](https://www.linkedin.com/in/pruthvigeedh/) · [Substack](https://pruthvigeedh.substack.com/)
+
+## License
+
+The directory's original content and code are licensed under the [MIT License](https://opensource.org/license/mit/). Listed projects, datasets, names and preview images remain the property of their respective owners and are subject to their own licenses. Inclusion does not imply ownership, affiliation or endorsement.
