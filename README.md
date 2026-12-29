@@ -1,43 +1,36 @@
 <p align="center">
-  <a href="https://awesome-umi.vercel.app/"><img src="site/logo.svg" width="76" alt="Awesome UMI"></a>
+  <a href="https://awesome-umi.vercel.app/"><img src="site/logo.svg" width="72" alt="Awesome UMI"></a>
 </p>
 
-<h1 align="center">Awesome UMI: an illustrated field guide</h1>
+<h1 align="center">Awesome UMI</h1>
+
+<p align="center">Devices, datasets and code for the Universal Manipulation Interface.<br>
+<a href="https://awesome-umi.vercel.app/"><b>Explore the site</b></a> · <a href="https://awesome-umi.vercel.app/#learn">Watch the 40-second explainer</a></p>
 
 <p align="center">
-  <a href="https://awesome-umi.vercel.app/"><img src="https://img.shields.io/badge/website-live-111111?style=for-the-badge&logo=vercel&logoColor=white" alt="Live website"></a>
-  <a href="#device-catalog"><img src="https://img.shields.io/badge/robotics-UMI_devices-7c3aed?style=for-the-badge" alt="Robotics and UMI devices"></a>
-  <a href="#core"><img src="https://img.shields.io/badge/robot_manipulation-imitation_learning-0891b2?style=for-the-badge" alt="Robot manipulation and imitation learning"></a>
-  <a href="#datasets"><img src="https://img.shields.io/badge/datasets_and_code-open_resources-059669?style=for-the-badge" alt="Datasets and code"></a>
+  <a href="https://awesome-umi.vercel.app/#learn"><img src="site/preview.gif" width="100%" alt="Simulated UMI grippers folding a cloth, the recovered gripper paths, and a robot arm repeating the task"></a>
 </p>
+
+## What is UMI?
+
+A person does a task holding the robot's gripper in their own hand. Cameras on the gripper record it, software recovers how the gripper moved, and a robot learns from that. No robot is needed while recording, so data can be collected in homes, shops and factories.
+
+| Record | Recover the motion | Train | Run |
+| --- | --- | --- | --- |
+| Video and jaw opening from handheld grippers | Gripper position and rotation in every frame | Predict the next moves from what the gripper sees | The same jaws and camera on a robot |
+
+Start with Stanford's original [project page](https://umi-gripper.github.io/) and [code](https://github.com/real-stanford/universal_manipulation_interface).
 
 <p align="center">
-  <a href="https://awesome-umi.vercel.app/"><img src="site/screenshot-home.png" width="49%" alt="Awesome UMI website homepage"></a>
-  <a href="https://awesome-umi.vercel.app/#featured"><img src="site/screenshot-featured.png" width="49%" alt="Featured UMI projects on the website"></a>
+  <a href="https://awesome-umi.vercel.app/#featured"><img src="site/screenshot-featured.png" width="49%" alt="Featured projects on the site"></a>
+  <a href="https://awesome-umi.vercel.app/#browse"><img src="site/screenshot-browse.png" width="49%" alt="The device browser on the site"></a>
 </p>
-
-<p align="center">
-  <strong>Discover the devices, datasets, papers, and code bringing in-the-wild robot teaching to life.</strong>
-</p>
-
-This community-curated collection covers the **Universal Manipulation Interface (UMI)** and related systems, from handheld grippers and wearable devices to tactile sensing and large-scale datasets.
-
-Start with Stanford's original [paper and code](https://github.com/real-stanford/universal_manipulation_interface).
 
 ## Contents
 
-- [Core](#core)
-- [Extensions from the original team](#extensions-from-the-original-team)
-- [HandUMI](#handumi)
-- [Grabette](#grabette)
-- [Hardware and grippers](#hardware-and-grippers)
-- [Data collection variants](#data-collection-variants)
-- [LeRobot and data pipelines](#lerobot-and-data-pipelines)
-- [Tactile and multimodal](#tactile-and-multimodal)
-- [Domain-specific applications](#domain-specific-applications)
-- [Tools and visualization](#tools-and-visualization)
-- [Datasets](#datasets)
-- [Device catalog](#device-catalog)
+**Code:** [Core](#core) · [Original team](#extensions-from-the-original-team) · [HandUMI](#handumi) · [Grabette](#grabette) · [Hardware](#hardware-and-grippers) · [Variants](#data-collection-variants) · [LeRobot and pipelines](#lerobot-and-data-pipelines) · [Tactile](#tactile-and-multimodal) · [Applications](#domain-specific-applications) · [Tools](#tools-and-visualization)
+
+**More:** [Datasets](#datasets) · [Devices](#device-catalog) · [Talks](#talks-and-articles) · [Standards](#standards-and-policy) · [Contributing](#contributing)
 
 ## Core
 
@@ -235,7 +228,7 @@ Each line gives the organization, first public year and license. Ordered oldest 
 
 ## Contributing
 
-Contributions are welcome via pull requests. Fork the repository, create a branch, and add the item to the matching section below. The website catalog is generated from this README, so update the README rather than editing `site/data.js` directly.
+Contributions are welcome via pull requests. Fork the repository, create a branch, and add the item to the matching section below. If you can, add the same entry to `site/data.js` so it shows on the website.
 
 - **A repo** (the sections above the device catalog):
   `- [owner/repo](https://github.com/owner/repo) ⭐ 120: what it is, in one sentence.` Leave out the stars if you don't know them.
@@ -244,3 +237,13 @@ Contributions are welcome via pull requests. Fork the repository, create a branc
 - **A dataset** (under [Datasets](#datasets)): name, what kind, who made it, and its size.
 
 Please only add work that is open source or clearly about UMI. Link to a primary source (the paper, project page, or repository), avoid duplicates, and keep each entry to a single line in the same style as its neighbours. In your pull request, briefly describe the addition and include any relevant source links.
+
+## Run the site locally
+
+The site is plain HTML, CSS and JavaScript in [`site/`](site), with no build step.
+
+```bash
+python3 -m http.server -d site 8000
+```
+
+Every push to `dev` deploys to [awesome-umi.vercel.app](https://awesome-umi.vercel.app/).

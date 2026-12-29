@@ -79,10 +79,23 @@ const stars = n => n ? ` <span>★ ${esc(n)}</span>` : '';
 const link = (url, label, solid) => `<a class="link${solid ? ' solid' : ''}" href="${esc(url)}" ${external}>${label}</a>`;
 const maxDownloads = Math.max(...data.datasets.map(d => d.downloads));
 
+// Gated datasets expose no frames, so they show their device family instead.
+const familyPictures = {
+  GenRobot: 'img/device/das.jpg',
+  FastUMI: 'assets/figures/fast-umi.jpg',
+  'HiFi-UMI': 'img/device/hifi.jpg',
+  'Airoa / YUBI (Japan)': 'img/38988e829d.jpg',
+  Grabette: 'img/featured-grabette.jpg',
+  HandUMI: 'img/featured-handumi.jpg',
+  'Touch in the Wild': 'assets/figures/touch-in-the-wild.jpg',
+  DexWild: 'assets/figures/dexwild.jpg',
+  'Stanford / LeRobot': 'assets/figures/umi.jpg',
+};
+
 function datasetCard(d) {
   const [owner, name] = d.id.split('/');
   return `<article class="card ds" data-id="${esc(d.id)}" tabindex="0">
-    <div class="thumb">${picture(thumbs[d.id], d.family.split(' ')[0])}<span class="badge">${esc(d.family)}</span>${d.gated ? '<span class="badge right">Gated</span>' : ''}</div>
+    <div class="thumb">${picture(thumbs[d.id] || familyPictures[d.family], d.family.split(' ')[0])}<span class="badge">${esc(d.family)}</span>${d.gated ? '<span class="badge right">Gated</span>' : ''}</div>
     <div class="body">
       <h3>${esc(name)}</h3>
       <div class="org">by <b>${esc(owner)}</b> · updated ${esc(d.updated || 'n/a')}</div>
