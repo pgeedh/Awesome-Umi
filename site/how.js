@@ -39,21 +39,25 @@
 
   const kinds = {
     'Handheld gripper': {
+      pictures: [['umi', 'UMI', 'https://umi-gripper.github.io/'], ['fast-umi', 'Fast-UMI', 'https://fastumi.com/']],
       records: 'Wrist-camera video, motion sensor and jaw opening.',
       motion: 'SLAM, a headset or trackers recover the gripper path. Printed markers or an encoder give the jaw opening. See <a href="https://umi-gripper.github.io/" target="_blank" rel="noopener">UMI</a>.',
       sample: ['camera image', 'gripper position (3)', 'gripper rotation (3)', 'jaw opening (1)'],
     },
     'Glove or hand exoskeleton': {
+      pictures: [['dexumi', 'DexUMI', 'https://dex-umi.github.io/'], ['dexcap-stanford', 'DexCap', 'https://dex-cap.github.io/']],
       records: 'Finger joint angles, wrist position and a hand camera.',
       motion: 'If the glove copies the robot hand, its joint angles transfer directly. If not, the fingertips are matched to the robot’s. See <a href="https://dex-umi.github.io/" target="_blank" rel="noopener">DexUMI</a> and <a href="https://dex-cap.github.io/" target="_blank" rel="noopener">DexCap</a>.',
       sample: ['camera image', 'wrist position (3)', 'wrist rotation (3)', 'one angle per finger joint'],
     },
     'Arm exoskeleton': {
+      pictures: [['airexo', 'AirExo', 'https://airexo.github.io/'], ['ume', 'UME', 'https://ume-exo.github.io/']],
       records: 'Joint angles along the whole arm, plus cameras.',
       motion: 'Encoders sit on joints that match the robot’s, so after calibration the angles are already robot motion. See <a href="https://airexo.github.io/" target="_blank" rel="noopener">AirExo</a>.',
       sample: ['camera image', 'one angle per arm joint', 'gripper opening (1)'],
     },
     'Touch and force': {
+      pictures: [['umi-ft', 'UMI-FT', 'https://umi-ft.github.io/'], ['touch-in-the-wild', 'Touch in the Wild', 'https://binghao-huang.github.io/touch_in_the_wild/']],
       records: 'Everything a handheld gripper records, plus fingertip touch images or forces.',
       motion: 'The path is recovered the same way. Touch readings are then lined up with the video by timestamp. See <a href="https://umi-ft.github.io/" target="_blank" rel="noopener">UMI-FT</a> and <a href="https://binghao-huang.github.io/touch_in_the_wild/" target="_blank" rel="noopener">Touch in the Wild</a>.',
       sample: ['camera image', 'gripper position and rotation', 'jaw opening (1)', 'touch image, or force (6 per finger)'],
@@ -131,7 +135,8 @@
       el.setAttribute('aria-selected', el.textContent === name);
     });
     const kind = kinds[name];
-    $('#flow').innerHTML = `
+    $('#flow').innerHTML = kind.pictures.map(([file, label, url]) => `
+      <figure><img src="assets/figures/${file}.jpg" alt="${label} hardware and pipeline, from the project's paper"><figcaption><a href="${url}" target="_blank" rel="noopener">${label} ↗</a></figcaption></figure>`).join('') + `
       <div><h4>It records</h4><p>${kind.records}</p></div>
       <div><h4>That becomes robot motion</h4><p>${kind.motion}</p></div>
       <div><h4>The model trains on</h4>${kind.sample.map(s => `<code>${s}</code>`).join('')}</div>`;
