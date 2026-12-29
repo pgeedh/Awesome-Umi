@@ -323,3 +323,11 @@ if (hash.startsWith('ds=')) tab = 'datasets';
 render();
 if (hash.startsWith('ds=')) openDataset(decodeURIComponent(hash.slice(3)));
 else if (tabs[hash]) $('#browse').scrollIntoView();
+
+// The explainer plays by itself while it is on screen.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) entry.target.play().catch(() => {});
+    else entry.target.pause();
+  }, { threshold: 0.4 }).observe(document.querySelector('.film'));
+}
