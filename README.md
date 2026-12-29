@@ -22,8 +22,7 @@ A person does a task holding the robot's gripper in their own hand. Cameras on t
 Start with Stanford's original [project page](https://umi-gripper.github.io/) and [code](https://github.com/real-stanford/universal_manipulation_interface).
 
 <p align="center">
-  <a href="https://awesome-umi.vercel.app/#featured"><img src="site/screenshot-featured.png" width="49%" alt="Featured projects on the site"></a>
-  <a href="https://awesome-umi.vercel.app/#browse"><img src="site/screenshot-browse.png" width="49%" alt="The device browser on the site"></a>
+  <a href="https://awesome-umi.vercel.app/#browse"><img src="site/screenshot-browse.png" width="100%" alt="The device browser on the site"></a>
 </p>
 
 ## Contents

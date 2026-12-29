@@ -49,22 +49,6 @@ const stats = [
 $('#stats').innerHTML = stats.map(([, label]) => `<div><b>0</b><span>${label}</span></div>`).join('');
 document.querySelectorAll('#stats b').forEach((el, i) => countUp(el, stats[i][0]));
 
-/* featured */
-const featured = [
-  { size: 'big', label: 'The original', title: 'Universal Manipulation Interface', img: 'assets/figures/umi.jpg', pos: '50% 60%', text: 'Stanford’s in-the-wild robot teaching system: handheld gripper, SLAM pipeline and policy training.', url: 'https://umi-gripper.github.io/' },
-  { size: 'big narrow', label: 'Most downloaded', title: 'RealOmin 10Kh', img: 'img/device/das-finger.jpg', text: '13,000+ hours of manipulation data from GenRobot.', url: 'https://huggingface.co/datasets/genrobot2025/10Kh-RealOmin-OpenData' },
-  { size: 's3', label: 'Japan · Airoa', title: 'YUBI by Airoa', img: 'img/38988e829d.jpg', pos: '50% 40%', text: 'Open dexterous gripper stack with public UMI-arena datasets on Hugging Face.', url: 'https://yubi.airoa.io/' },
-  { size: 's3', label: 'Open hardware', title: 'Grabette', img: 'img/featured-grabette.jpg', text: 'Low-cost handheld gripper from Pollen Robotics with LeRobot output.', url: 'https://huggingface.co/blog/grabette' },
-  { label: 'Wearable', title: 'HandUMI', img: 'img/featured-handumi.jpg', pos: '50% 100%', text: 'Hand-worn UMI for bimanual data without a robot.', url: 'https://github.com/murobotics-ai/handumi-hw' },
-  { label: 'Force sensing', title: 'UMI-FT', img: 'img/featured-umift.jpg', text: 'Per-finger force/torque for compliant manipulation.', url: 'https://umi-ft.github.io/' },
-  { label: 'Dexterous', title: 'DexUMI', img: 'assets/figures/dexumi.jpg', text: 'The human hand as the interface for dexterous robots.', url: 'https://dex-umi.github.io/' },
-];
-$('#bento').innerHTML = featured.map(f => `
-  <a class="bt ${f.size || ''}" href="${f.url}" ${external}>
-    <div class="bg" style="background-image:url(${f.img});background-position:${f.pos || '50% 50%'}"></div>
-    <div class="in"><span class="label">${f.label}</span><h3>${f.title}</h3><p>${f.text}</p></div>
-  </a>`).join('');
-
 /* cards */
 const initials = name => {
   name = name.split(' /')[0];
@@ -311,7 +295,7 @@ const revealer = new IntersectionObserver(entries => entries.forEach(e => {
   e.target.classList.add('in');
   revealer.unobserve(e.target);
 }));
-document.querySelectorAll('h2, .sub, .bt').forEach(el => {
+document.querySelectorAll('h2, .sub').forEach(el => {
   if (el.closest('.drawer')) return;
   el.classList.add('reveal');
   revealer.observe(el);
